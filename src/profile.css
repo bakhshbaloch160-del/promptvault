@@ -1,7 +1,170 @@
+.creator-section {
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 42px;
+  padding: 76px 0;
+}
+
+.creator-intro h2 {
+  font-size: clamp(27px, 3vw, 36px);
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+  margin: 13px 0 12px;
+}
+
+.creator-intro > p {
+  max-width: 390px;
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.creator-link {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.creator-card {
+  min-height: 254px;
+  gap: 23px;
+  padding: 22px;
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at 100% 0, var(--accent-soft), transparent 47%),
+    var(--surface);
+}
+
+.creator-avatar {
+  width: 190px;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  flex: 0 0 190px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--surface-2);
+  box-shadow: 0 8px 25px rgba(43, 37, 88, 0.12);
+}
+
 .creator-avatar img {
+  display: block;
   width: 100%;
   height: 100%;
-  border-radius: 50%;
+  border-radius: 0;
   object-fit: cover;
-  object-position: center 23%;
+  object-position: center;
+}
+
+.creator-details {
+  min-width: 0;
+}
+
+.creator-details h3 {
+  font-size: 20px;
+  margin: 9px 0;
+  letter-spacing: -0.5px;
+}
+
+.creator-details p {
+  max-width: 290px;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.creator-details p span {
+  display: none;
+}
+
+.creator-skills {
+  flex-wrap: wrap;
+  margin-top: 17px;
+  gap: 7px;
+}
+
+.creator-skills span {
+  padding: 6px 9px;
+  font-size: 9px;
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 18%, var(--line));
+  background: var(--surface);
+}
+
+.creator-card-mark {
+  top: 18px;
+  right: 18px;
+  font-size: 8px;
+  letter-spacing: 0.6px;
+}
+
+@media (max-width: 1000px) {
+  .creator-section {
+    grid-template-columns: 1fr 1.2fr;
+    gap: 24px;
+  }
+
+  .creator-card {
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .creator-avatar {
+    width: 150px;
+    flex-basis: 150px;
+  }
+}
+
+@media (max-width: 680px) {
+  .creator-section {
+    align-items: stretch;
+    gap: 22px;
+    padding: 56px 0;
+  }
+
+  .creator-intro h2 {
+    font-size: 29px;
+  }
+
+  .creator-card {
+    min-height: 0;
+    gap: 15px;
+    padding: 13px;
+    align-items: center;
+  }
+
+  .creator-avatar {
+    width: 120px;
+    flex: 0 0 120px;
+  }
+
+  .creator-details h3 {
+    font-size: 15px;
+  }
+
+  .creator-details p {
+    font-size: 10px;
+  }
+
+  .creator-skills {
+    margin-top: 10px;
+    gap: 5px;
+  }
+
+  .creator-skills span {
+    font-size: 8px;
+    padding: 5px 7px;
+  }
+}
+
+@media (max-width: 390px) {
+  .creator-avatar {
+    width: 100px;
+    flex-basis: 100px;
+  }
+
+  .creator-card {
+    gap: 11px;
+  }
+
+  .creator-card-mark {
+    display: none;
+  }
 }
