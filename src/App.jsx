@@ -133,7 +133,7 @@ function App() {
 
             <section className="creator-section" id="about">
               <div className="creator-intro"><div className="section-kicker">THE PERSON BEHIND THE PROMPTS</div><h2>Hi, I’m <span>Nabi Bakhsh Shahani.</span></h2><p>I built PromptVault for curious people who love turning ideas into things the world can see.</p><a className="creator-link" href="#contact" onClick={(event) => { event.preventDefault(); navigate('/contact-us') }}>Say hello <Icon name="arrow" size={14} /></a></div>
-              <div className="creator-card"><div className="creator-avatar" aria-label="Nabi Bakhsh Shahani initials avatar"><span>NB</span><i>✦</i></div><div className="creator-details"><span className="creator-tag">CREATOR &amp; BUILDER</span><h3>Nabi Bakhsh Shahani</h3><p>BS IT Graduate <span>·</span> Web App Developer <span>·</span> Content Creator</p><div className="creator-skills"><span>Building for the web</span><span>Creating with purpose</span></div></div><span className="creator-card-mark">PV<span>.</span></span></div>
+              <div className="creator-card"><div className="creator-avatar"><img src={`${import.meta.env.BASE_URL}nabi-bakhsh-shahani.png`} alt="Nabi Bakhsh Shahani" /><i>✦</i></div><div className="creator-details"><span className="creator-tag">CREATOR &amp; BUILDER</span><h3>Nabi Bakhsh Shahani</h3><p>BS IT Graduate <span>·</span> Web App Developer <span>·</span> Content Creator</p><div className="creator-skills"><span>Building for the web</span><span>Creating with purpose</span></div></div><span className="creator-card-mark">PV<span>.</span></span></div>
             </section>
           </>
         )}
