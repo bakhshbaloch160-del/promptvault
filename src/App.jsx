@@ -2,6 +2,12 @@ import React, { useEffect, useMemo, useState } from 'react'
 import { categories, prompts } from './data.js'
 
 const pages = ['About Us', 'Contact Us', 'Privacy Policy', 'Terms of Use']
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, '')
+const currentPage = () => {
+  const pathname = window.location.pathname
+  const route = basePath && pathname.startsWith(basePath) ? pathname.slice(basePath.length) : pathname
+  return `/${route.replace(/^\/+/, '')}`
+}
 
 function Icon({ name, size = 18, ...props }) {
   const paths = {
@@ -18,7 +24,7 @@ function Icon({ name, size = 18, ...props }) {
 
 function App() {
   const [dark, setDark] = useState(() => localStorage.getItem('promptvault-theme') === 'dark')
-  const [page, setPage] = useState(() => window.location.pathname)
+  const [page, setPage] = useState(currentPage)
   const [category, setCategory] = useState('All prompts')
   const [query, setQuery] = useState('')
   const [toast, setToast] = useState('')
@@ -29,7 +35,7 @@ function App() {
   }, [dark])
 
   useEffect(() => {
-    const handlePop = () => setPage(window.location.pathname)
+    const handlePop = () => setPage(currentPage())
     window.addEventListener('popstate', handlePop)
     return () => window.removeEventListener('popstate', handlePop)
   }, [])
@@ -41,7 +47,8 @@ function App() {
   }, [toast])
 
   const navigate = (path) => {
-    window.history.pushState({}, '', path)
+    const [route, hash = ''] = path.split('#')
+    window.history.pushState({}, '', `${basePath}${route}${hash ? `#${hash}` : ''}`)
     setPage(path)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
